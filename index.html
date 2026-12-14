@@ -14,9 +14,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 button,input,select,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 button{cursor:pointer}button:hover{border-color:var(--fg)}button.on{background:var(--fg);color:#fff}
 #app{display:flex;flex-direction:column;height:100%}
-header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+header{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
 header b{font-size:17px;margin-right:6px}
-#title{min-width:220px;font-weight:600}
+#title{width:180px;font-weight:600}
 .sp{flex:1}
 main{flex:1;display:flex;min-height:0}
 aside{width:240px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:10px;gap:8px}
@@ -30,19 +30,18 @@ h3{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:v
 #stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 #edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.node{position:absolute;border:3px solid;padding:7px 14px;text-align:center;cursor:pointer;user-select:none;white-space:pre;line-height:20px;box-shadow:0 1px 4px #0002;touch-action:none}
-.node.root{font-size:19px;font-weight:700}
+.node{position:absolute;display:flex;flex-direction:column;justify-content:center;border:3px solid;text-align:center;cursor:pointer;user-select:none;white-space:pre;box-shadow:0 1px 4px #0002;touch-action:none}
 .node.sel{outline:3px solid #2563eb;outline-offset:3px}
 .node.drop{outline:4px dashed #2563eb;outline-offset:4px}
-.node small{display:block;font-size:11px;line-height:15px;color:#3f4643;font-weight:400}
-.node input{width:220px;text-align:center}
+.node small{display:block;font-size:var(--sf);line-height:var(--sl);color:#3f4643;font-weight:400}
+.node input{width:calc(100% - 16px);margin:0 auto;text-align:center;border:0;border-radius:4px;padding:0 4px;height:1.6em;outline:0;font:inherit;background:#fff}
 .tog{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--mute);font-size:12px;line-height:18px;text-align:center;cursor:pointer}
 .ghost{position:fixed;pointer-events:none;z-index:50;opacity:.85}
 #panel label{display:block;font-size:12px;color:var(--mute)}
 #panel label>*{width:100%;margin-top:2px;color:var(--fg);font-size:14px}
 .row{display:flex;gap:5px;flex-wrap:wrap}
 .row button{flex:1;padding:6px}
-.sw{width:26px;height:26px;border-radius:50%;flex:none!important;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw{width:23px;height:23px;padding:0;border-radius:50%;flex:none!important;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
 .sw.on{box-shadow:0 0 0 2px var(--fg)}
 #list{position:absolute;inset:0;background:var(--bg);overflow:auto;padding:20px;z-index:5;cursor:auto}
 #list table{border-collapse:collapse;width:100%;max-width:1000px;margin:10px auto;background:var(--panel)}
@@ -50,12 +49,15 @@ h3{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:v
 #list tbody tr{cursor:pointer}
 #list .bar{max-width:1000px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .chip{padding:2px 8px;border-radius:99px;white-space:nowrap}
-#legend{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none}
+#zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;z-index:4;cursor:auto}
+#zoom button{min-width:38px;font-size:16px}#zFit{width:76px}
+#legend{position:absolute;left:10px;right:200px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none}
 #legend span{padding:3px 10px;border-radius:99px;border:1px solid #0002}
 #help{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:40}
 #help div{background:var(--panel);padding:20px 26px;border-radius:14px;max-width:520px;max-height:90%;overflow:auto;line-height:1.9}
 kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px}
-#update,#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:10px;z-index:60}
+#toast{top:70px}#update{bottom:70px}
+#update,#toast{position:fixed;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:10px;z-index:60}
 #update button{color:var(--fg);margin-left:10px}
 [hidden]{display:none!important}
 #presIn{display:none}
@@ -73,7 +75,7 @@ body.pres #legend{font-size:18px}
 <button id="bMap" class="on">Mindmap</button><button id="bList">Was steht an?</button>
 <span class="sp"></span>
 <button id="bUndo" title="Strg+Z">↶</button><button id="bRedo" title="Strg+Y">↷</button>
-<button id="bFit">Einpassen</button><button id="bArrange" title="Verschobene Äste zurücksetzen">Neu anordnen</button>
+<button id="bFit">Einpassen</button><button id="bArrange" title="Hauptäste gleichmäßig links und rechts verteilen">Ausbalancieren</button>
 <button id="bPres">Beamer-Modus</button>
 <button id="bNew">Neu</button><button id="bImport">Import</button><button id="bExport">Export JSON</button><button id="bPng">PNG</button>
 <button id="bHelp">?</button>
@@ -90,6 +92,7 @@ body.pres #legend{font-size:18px}
 <div id="world"><svg id="edges" width="1" height="1"></svg><div id="nodes"></div></div>
 <div id="presIn"><input id="ideaIn2" placeholder="Idee tippen + Enter" autocomplete="off"><span id="count2"></span><button id="bExit">Beenden (Esc)</button></div>
 <div id="legend"></div>
+<div id="zoom"><button id="zOut" title="Verkleinern (−)">−</button><button id="zFit" title="Alles zeigen (0)"><span id="zLevel">100 %</span></button><button id="zIn" title="Vergrößern (+)">+</button></div>
 <div id="list" hidden></div>
 </div>
 <aside class="r" id="panel"></aside>
@@ -98,12 +101,13 @@ body.pres #legend{font-size:18px}
 <div id="help" hidden><div>
 <h2>So geht's</h2>
 <p><b>Sammeln:</b> Ideen in den Parkplatz tippen. <b>Sortieren:</b> auf Punkte ziehen.<br>
-<b>Umhängen:</b> Punkt auf anderen Punkt ziehen. <b>Verschieben:</b> ins Leere ziehen.</p>
+<b>Umhängen:</b> Punkt auf anderen Punkt ziehen. <b>Reihenfolge/Seite:</b> ins Leere ziehen.</p>
 <p><kbd>Tab</kbd> Unterpunkt · <kbd>Enter</kbd> Nachbarpunkt · <kbd>F2</kbd>/Doppelklick umbenennen<br>
 <kbd>Entf</kbd> löschen · <kbd>←↑→↓</kbd> wandern · <kbd>Leertaste</kbd> ein-/ausklappen<br>
 <kbd>1</kbd> offen · <kbd>2</kbd> in Arbeit · <kbd>3</kbd> erledigt · <kbd>4</kbd> blockiert<br>
-<kbd>I</kbd> Idee tippen · <kbd>P</kbd> Beamer · <kbd>F</kbd> Ast fokussieren · <kbd>Esc</kbd> zurück<br>
-<kbd>Strg</kbd>+<kbd>Z</kbd>/<kbd>Y</kbd> rückgängig/wiederholen · Mausrad zoomen</p>
+Einfach lostippen = neue Idee im Parkplatz · <kbd>Esc</kbd> zurück<br>
+<kbd>Strg</kbd>+<kbd>Z</kbd>/<kbd>Y</kbd> rückgängig/wiederholen<br>
+<kbd>+</kbd>/<kbd>−</kbd> oder Mausrad zoomen · <kbd>0</kbd> alles zeigen · Hintergrund ziehen verschiebt die Ansicht</p>
 <p style="color:var(--mute)">Alles wird automatisch in diesem Browser gespeichert. Für Sicherungen „Export JSON“ nutzen.</p>
 <button id="bClose">Schließen</button>
 </div></div>
